@@ -6,3 +6,10 @@
 
 /img/*
   Cache-Control: public, max-age=604800
+
+# Selalu tanya server dulu, supaya pembaruan langsung terlihat
+/css/*
+  Cache-Control: no-cache
+
+/js/*
+  Cache-Control: no-cache

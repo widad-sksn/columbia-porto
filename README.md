@@ -31,6 +31,10 @@ python -m http.server 8123
 
 Buka http://localhost:8123. Jangan buka `index.html` langsung dari folder, karena modul JavaScript butuh server.
 
+## Setelah mengubah CSS atau JavaScript
+
+Naikkan angka `?v=2` di `index.html` dan `404.html`, supaya browser pengunjung mengambil file terbaru.
+
 ## Mengubah nomor WhatsApp
 
 Ganti `6282229501992` di `index.html` dan `js/survey-form.js`.
