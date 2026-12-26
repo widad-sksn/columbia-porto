@@ -11,11 +11,13 @@ css/base.css          warna, tema, huruf, tombol
 css/layout.css        header dan footer
 css/sections.css      isi tiap bagian halaman
 css/responsive.css    ukuran untuk tablet dan HP
+css/motion.css        semua animasi
 js/main.js            menjalankan semua modul
 js/header.js          navbar tembus pandang di atas, solid saat digulir
 js/theme.js           tombol terang/gelap
 js/menu.js            menu tablet dan HP
 js/survey-form.js     penyusun pesan WhatsApp
+js/motion.js          memunculkan bagian saat digulir
 img/                  foto
 _headers              header HTTP di Cloudflare
 banner-ai.html        banner lama, tidak dipakai halaman utama

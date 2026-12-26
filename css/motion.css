@@ -1,0 +1,34 @@
+/* Semua gerakan ada di sini, dan hanya aktif kalau pengunjung tidak meminta gerakan dikurangi */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --glide: cubic-bezier(.16, .84, .3, 1); }
+  .services, .terms, .gear, .contact { overflow-x: clip; }
+
+  /* Pembuka: teks masuk dari kiri, foto dari kanan */
+  @keyframes slide-in { from { opacity: 0; translate: var(--from, -3rem) 0; } }
+  .hero-text > * { animation: slide-in .8s var(--glide) backwards; }
+  .hero-lead { animation-delay: .1s !important; }
+  .hero-text .actions { animation-delay: .2s !important; }
+  .hero-photo { --from: 6rem; animation: slide-in 1s var(--glide) .1s backwards; }
+
+  /* Muncul saat digulir. Kelas dipasang oleh js/motion.js, jadi tanpa JavaScript isi tetap terlihat */
+  .reveal { opacity: 0; translate: var(--x, 0) var(--y, 0); }
+  .reveal.is-seen { opacity: 1; translate: none; transition: opacity .6s ease-out var(--wait, 0s), translate .85s var(--glide) var(--wait, 0s); }
+
+  /* Terikat langsung ke posisi gulir, di browser yang mendukung */
+  @supports (animation-timeline: view()) {
+    @keyframes progress { from { scale: 0 1; } }
+    .site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--yellow); transform-origin: 0 50%; animation: progress linear both; animation-timeline: scroll(root); pointer-events: none; }
+
+    @keyframes sink { to { translate: 0 4rem; } }
+    .hero-photo img { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 40rem; }
+    @keyframes drift { to { translate: 0 5rem; opacity: .25; } }
+    .hero-text { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 40rem; }
+
+    @keyframes settle { from { scale: 1.28; } to { scale: 1; } }
+    .card img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    @keyframes rise { from { translate: 0 2.5rem; scale: 1.08; } to { translate: 0; scale: 1.08; } }
+    .terms-photo img { transform-origin: 40% 100%; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
+    @keyframes pan { from { background-position: 0% 20%; } to { background-position: 100% 80%; } }
+    .gear { background-size: 135% auto; background-size: max(135%, 60rem) auto; animation: pan linear both; animation-timeline: view(); }
+  }
+}
