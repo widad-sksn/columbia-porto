@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -85,10 +85,10 @@
   <link rel="stylesheet" href="css/responsive.css">
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('columbia_theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
+      // Bawaan gelap, kecuali pengunjung pernah memilih terang
+      try {
+        if (localStorage.getItem('columbia_theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
     })();
   </script>
   <script type="module" src="js/main.js"></script>
