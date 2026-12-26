@@ -1,20 +1,38 @@
-# Columbia - Electrical Device Solutions & Partner
+# Columbia
 
-Website profil perusahaan dan katalog layanan teknik terpadu:
-- Pemasangan CCTV
-- Pemasangan WiFi & Mesh System
-- Jaringan Internet & Fiber Optic
-- Electrical (Instalasi Listrik & Panel)
-- Plumbing & Sanitasi
-- Pembuatan Website
-- DevOps & Cloud Server
-- Setting MikroTik & Hotspot
-- Service Komputer & Laptop
-- Pemasangan Penangkal Petir & Grounding
+Situs profil dan layanan Columbia (Electrical Device Solutions & Partner), Lamongan. HTML, CSS, dan JavaScript biasa, tanpa proses build.
 
-## File Proyek
-- `index.html` — Landing page utama (responsif desktop & mobile, animasi AI interaktif, WhatsApp ready)
-- `banner-ai.html` — Komponen animasi interaktif mandiri
+## Struktur
+
+```
+index.html            halaman utama
+404.html              halaman untuk alamat yang salah
+css/base.css          warna, tema, huruf, tombol
+css/layout.css        header dan footer
+css/sections.css      isi tiap bagian halaman
+css/responsive.css    ukuran untuk tablet dan HP
+js/main.js            menjalankan semua modul
+js/header.js          navbar tembus pandang di atas, solid saat digulir
+js/theme.js           tombol terang/gelap
+js/menu.js            menu tablet dan HP
+js/survey-form.js     penyusun pesan WhatsApp
+img/                  foto
+_headers              header HTTP di Cloudflare
+banner-ai.html        banner lama, tidak dipakai halaman utama
+```
+
+## Menjalankan di komputer
+
+```
+python -m http.server 8123
+```
+
+Buka http://localhost:8123. Jangan buka `index.html` langsung dari folder, karena modul JavaScript butuh server.
+
+## Mengubah nomor WhatsApp
+
+Ganti `6282229501992` di `index.html` dan `js/survey-form.js`.
 
 ## Kontak
-- WhatsApp: +62 822-2950-1992
+
+WhatsApp: +62 822-2950-1992

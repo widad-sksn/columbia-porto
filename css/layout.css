@@ -1,0 +1,48 @@
+/* Header: tembus pandang di atas hero, jadi solid setelah digulir */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgb(8 32 95 / .5); transition: background .2s, box-shadow .2s, color .2s; }
+.bar { display: flex; align-items: center; gap: .6rem; height: var(--header); padding-inline: var(--gutter); }
+.brand { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-right: auto; font-size: 1.4rem; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
+/* Warna garis sama dengan favicon.svg. Di navbar putih diberi alas navy supaya krem dan hijaunya terlihat */
+.brand svg { width: 1.9rem; height: 2.1rem; border-radius: 7px; transition: background .2s; }
+.site-header .brand svg { background: #070c24; }
+.nav { display: flex; gap: 2rem; margin-right: 1.25rem; }
+.nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: .45em; }
+.nav a:active { opacity: .7; }
+
+.tool { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; transition: background .15s; }
+.tool:hover { background: rgb(127 144 190 / .2); }
+.tool:active { background: rgb(127 144 190 / .35); }
+.tool svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: block; }
+.bar-wa { min-height: 2.75rem; padding: .4rem 1.2rem; border-radius: 999px; }
+
+/* Tiga garis yang berubah jadi silang saat menu terbuka */
+.menu-btn { display: none; }
+.lines, .lines::before, .lines::after { display: block; width: 1.35rem; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, background .1s; }
+.lines::before, .lines::after { content: ""; }
+.lines::before { transform: translateY(-7px); }
+.lines::after { transform: translateY(4.5px); }
+[aria-expanded="true"] .lines { background: none; }
+[aria-expanded="true"] .lines::before { background: currentColor; transform: rotate(45deg); }
+[aria-expanded="true"] .lines::after { background: currentColor; transform: translateY(-2.5px) rotate(-45deg); }
+
+.is-top { background: none; box-shadow: none; color: #fff; }
+.site-header.is-top .brand svg, [data-theme="dark"] .site-header .brand svg { background: none; }
+.is-top .tool:hover { background: rgb(255 255 255 / .16); }
+.is-top .bar-wa { background: #fff; color: #1540b4; }
+.is-top .bar-wa:hover { background: #dfe9ff; }
+.is-top .bar :focus-visible { outline-color: #fff; }
+
+/* Footer */
+.site-footer { padding: 3.5rem var(--gutter) 2rem; background: #08205f; color: #eef1fa; }
+[data-theme="dark"] .site-footer { border-top: 1px solid var(--line); }
+.site-footer :focus-visible { outline-color: var(--yellow); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; }
+.foot p { max-width: 32rem; color: #c3d2f7; }
+.foot .brand { margin-bottom: .25rem; color: #fff; }
+.foot { align-items: center; }
+.foot-wa:hover { background: #2f66ee; }
+.copyright { margin-top: 2.5rem; font-size: .9375rem; color: #c3d2f7; }
+
